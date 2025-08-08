@@ -1,7 +1,10 @@
 import 'dart:ffi';
 
 import 'package:event_app/app_them.dart';
+import 'package:event_app/auth/login.dart';
+import 'package:event_app/firebase-serviec.dart';
 import 'package:event_app/tabs/profile/profile_header.dart';
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 
 class ProfileTab extends StatelessWidget {
@@ -19,77 +22,103 @@ class ProfileTab extends StatelessWidget {
         ProfileHeader(),
         SizedBox(height: 24),
 
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text(
-                    'Language',
-                    style: textTheme.titleLarge!.copyWith(
-                      color: AppThem.black,
-                      fontWeight: FontWeight.bold,
+        Expanded(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(
+                      'Language',
+                      style: textTheme.titleLarge!.copyWith(
+                        color: AppThem.black,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    Container(
+                      padding: EdgeInsets.symmetric(horizontal: 16),
+          
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(16),
+                        border: Border.all(color: AppThem.primaryColor),
+                      ),
+                      child: DropdownButton(
+                        value: 'En',
+                        items:
+                            languages
+                                .map(
+                                  (Language) => DropdownMenuItem(
+                                    value: Language.code,
+                                    child: Text(
+                                      Language.languageName,
+                                      style: textTheme.titleMedium!.copyWith(
+                                        color: AppThem.primaryColor,
+                                      ),
+                                    ),
+                                  ),
+                                )
+                                .toList(),
+                        onChanged: (value) {},
+                        borderRadius: BorderRadius.circular(16),
+                        underline: SizedBox(),
+                        iconEnabledColor: AppThem.primaryColor,
+                      ),
+                    ),
+                  ],
+                ),
+          
+                SizedBox(height: 16),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(
+                      'Them',
+                      style: textTheme.titleLarge!.copyWith(
+                        color: AppThem.black,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+          
+                    Switch(
+                      value: true,
+                      onChanged: (value) {},
+                      activeTrackColor: AppThem.primaryColor,
+                    ),
+                  ],
+                ),
+                Spacer(),
+                InkWell(
+                  onTap: (){
+                    FirebaseServiec.logout().then((_){
+                      Navigator.of(context).pushReplacementNamed(LoginScreen.routeName);
+                    });
+                  },
+                  child: Container(
+                    margin: EdgeInsets.only(bottom: 40),
+                    padding: EdgeInsets.all(16),
+                    decoration: BoxDecoration(
+                      color: Colors.red,
+                      borderRadius: BorderRadius.circular(16),
+                    ),
+                    child: Row(
+                      children: [
+                        Icon(Icons.logout, size: 24, color: AppThem.wihte),
+                        SizedBox(width: 8),
+                        Text(
+                          'Logout',
+                          style: textTheme.titleLarge!.copyWith(
+                            color: AppThem.wihte,
+                          ),
+                        ),
+                      ],
                     ),
                   ),
-                   Container(
-                padding: EdgeInsets.symmetric(horizontal: 16),
-       
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(16),
-                  border: Border.all(color: AppThem.primaryColor),
                 ),
-                child: DropdownButton(
-                  value: 'En',
-                  items:
-                      languages
-                          .map(
-                            (Language) => DropdownMenuItem(
-                              value: Language.code,
-                              child: Text(
-                                Language.languageName,
-                                style: textTheme.titleMedium!.copyWith(
-                                  color: AppThem.primaryColor,
-                                ),
-                              ),
-                            ),
-                          )
-                          .toList(),
-                  onChanged: (value) {},
-                  borderRadius: BorderRadius.circular(16),
-                  underline: SizedBox(),
-                  iconEnabledColor: AppThem.primaryColor,
-               
-                ),
-              ),
-                ],
-              ),
-
-        
-             
-              SizedBox(height: 16),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text(
-                    'Them',
-                    style: textTheme.titleLarge!.copyWith(
-                      color: AppThem.black,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-
-                  Switch(value: true, onChanged: (value){} ,
-                  activeTrackColor: AppThem.primaryColor,
-                  
-                  ),
-                ],
-              ),
-
-              SizedBox(height: 16),
-            ],
+              ],
+            ),
           ),
         ),
       ],
