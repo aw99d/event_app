@@ -6,7 +6,7 @@ import 'package:event_app/tabs/love/love_tab.dart';
 
 import 'package:event_app/tabs/map_tab.dart';
 
-import 'package:event_app/tabs/profile_tab.dart';
+import 'package:event_app/tabs/profile/profile_tab.dart';
 
 import 'package:flutter/material.dart';
 
