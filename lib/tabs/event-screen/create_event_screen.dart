@@ -1,10 +1,14 @@
 import 'package:event_app/app_them.dart';
+import 'package:event_app/firebase-serviec.dart';
 import 'package:event_app/models/cotegery_models.dart';
+import 'package:event_app/models/event_model.dart';
 import 'package:event_app/tabs/home/tab_itam.dart';
 import 'package:event_app/widgets/defualt_elevated_button.dart';
 import 'package:event_app/widgets/defualt_text_form.dart';
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:intl/intl.dart';
 
 class CreateEventScreen extends StatefulWidget {
   static const String routeName = 'event-screen';
@@ -15,10 +19,14 @@ class CreateEventScreen extends StatefulWidget {
 
 class _CreateEventScreenState extends State<CreateEventScreen> {
   int currentIndex = 0;
+  CotegeryModels selectedCotegeryModels = CotegeryModels.Cotegerys.first;
 
   TextEditingController titleEditingController = TextEditingController();
   TextEditingController descriptionEditingController = TextEditingController();
-  GlobalKey<FormState>  formkey = GlobalKey<FormState>(); 
+  GlobalKey<FormState> formkey = GlobalKey<FormState>();
+  DateTime? selectedData;
+  TimeOfDay? selectedTime;
+  DateFormat dateFormat = DateFormat('d/M/yyyy');
 
   @override
   Widget build(BuildContext context) {
@@ -33,11 +41,10 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
             ClipRRect(
               borderRadius: BorderRadius.circular(24),
               child: Image.asset(
-                'assets/image/sport.png',
+                'assets/image/${selectedCotegeryModels.imageName}.png',
                 height: MediaQuery.sizeOf(context).height * 0.23,
-                 width: double.infinity,
+                width: double.infinity,
                 fit: BoxFit.fill,
-               
               ),
             ),
             SizedBox(height: 16),
@@ -53,6 +60,8 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
                 onTap: (index) {
                   if (currentIndex == index) return;
                   currentIndex = index;
+                  selectedCotegeryModels =
+                      CotegeryModels.Cotegerys[currentIndex];
                   setState(() {});
                 },
                 tabs:
@@ -84,23 +93,21 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
                         color: AppThem.black,
                         fontWeight: FontWeight.w500,
                       ),
-                      
                     ),
                     SizedBox(height: 8),
                     DefualtTextForm(
                       hintText: 'Event Tile',
                       prefixIconImageName: 'title',
                       controller: titleEditingController,
-                       volditer: (vaule){
-                        if(vaule == null || vaule.isEmpty){
+                      volditer: (vaule) {
+                        if (vaule == null || vaule.isEmpty) {
                           return 'Title is  Empty';
-
                         }
                         return null;
                       },
                     ),
                     SizedBox(height: 16),
-                
+
                     Text(
                       'Description',
                       style: textTheme.titleMedium!.copyWith(
@@ -112,16 +119,15 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
                     DefualtTextForm(
                       hintText: 'Event Description',
                       controller: descriptionEditingController,
-                      volditer: (vaule){
-                        if(vaule == null || vaule.isEmpty){
+                      volditer: (vaule) {
+                        if (vaule == null || vaule.isEmpty) {
                           return 'Title is  Empty';
-
                         }
                         return null;
                       },
                     ),
                     SizedBox(height: 16),
-                
+
                     Row(
                       children: [
                         SvgPicture.asset('assets/icons/Calendar_Days.svg'),
@@ -136,16 +142,24 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
                         Spacer(),
                         InkWell(
                           onTap: () async {
-                            DateTime? data = await showDatePicker(
+                            DateTime? date = await showDatePicker(
                               context: context,
                               firstDate: DateTime.now(),
                               lastDate: DateTime.now().add(Duration(days: 365)),
-                              initialEntryMode: DatePickerEntryMode.calendarOnly,
+                              initialEntryMode:
+                                  DatePickerEntryMode.calendarOnly,
                             );
+                            if (date != null) {
+                              selectedData = date;
+                               setState(() {});
+                            }
+                           
                           },
-                
+
                           child: Text(
-                            'Choose Date',
+                            selectedData == null
+                                ? 'Choose Date'
+                                : dateFormat.format(selectedData!),
                             style: textTheme.titleSmall!.copyWith(
                               color: AppThem.primaryColor,
                               fontWeight: FontWeight.w500,
@@ -154,9 +168,9 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
                         ),
                       ],
                     ),
-                
+
                     SizedBox(height: 16),
-                
+
                     Row(
                       children: [
                         SvgPicture.asset('assets/icons/Clock.svg'),
@@ -175,9 +189,16 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
                               context: context,
                               initialTime: TimeOfDay.now(),
                             );
+
+                            if (time != null) {
+                              selectedTime = time;
+                              setState(() {});
+                            }
                           },
                           child: Text(
-                            'Choose Time',
+                            selectedTime == null
+                                ? 'Choose Time'
+                                : selectedTime!.format(context),
                             style: textTheme.titleSmall!.copyWith(
                               color: AppThem.primaryColor,
                               fontWeight: FontWeight.w500,
@@ -187,7 +208,7 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
                       ],
                     ),
                     SizedBox(height: 24),
-                
+
                     DefualtElevatedButton(
                       label: 'Add Event',
                       onPressed: createEvent,
@@ -203,6 +224,25 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
   }
 
   void createEvent() {
-    if(formkey.currentState!.validate()){}
+    if (formkey.currentState!.validate() &&
+        selectedData != null &&
+        selectedTime != null) {}
+    DateTime dateTime = DateTime(
+      selectedData!.year,
+      selectedData!.month,
+      selectedData!.day,
+      selectedTime!.hour,
+      selectedTime!.minute,
+    );
+
+    EventModel event = EventModel(
+      cotegery: selectedCotegeryModels,
+      title: titleEditingController.text,
+      dateTime: dateTime,
+      description: descriptionEditingController.text,
+    );
+    FirebaseServiec.createEvent(event).then((_) {
+      Navigator.of(context).pop();
+    });
   }
 }
