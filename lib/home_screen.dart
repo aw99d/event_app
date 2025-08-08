@@ -1,7 +1,9 @@
 import 'package:event_app/app_them.dart';
-import 'package:event_app/nav_bar_icons.dart';
-import 'package:event_app/tabs/home/home_tab.dart';
 
+import 'package:event_app/nav_bar_icons.dart';
+import 'package:event_app/tabs/event-screen/create_event_screen.dart';
+
+import 'package:event_app/tabs/home/home_tab.dart';
 import 'package:event_app/tabs/love/love_tab.dart';
 
 import 'package:event_app/tabs/map_tab.dart';
@@ -60,22 +62,24 @@ List<Widget> tabs = [
             ),
             BottomNavigationBarItem(
               icon: NavBarIcons(imageName: 'map'),
-              activeIcon: NavBarIcons(imageName: 'map_active'),
+              activeIcon: NavBarIcons(imageName: ',map_active'),
               label: 'Map'),
                 BottomNavigationBarItem(
               icon: NavBarIcons(imageName: 'heart'),
-              activeIcon: NavBarIcons(imageName: 'heart_active'),
+              activeIcon: NavBarIcons(imageName: ',heart_active'),
               label: 'Heart',),
                BottomNavigationBarItem(
               icon: NavBarIcons(imageName: 'user'),
-              activeIcon: NavBarIcons(imageName: 'user_active'),
+              activeIcon: NavBarIcons(imageName: ',user_active'),
               label: 'User',),
               
           ],
         ),
       ),
       floatingActionButton: FloatingActionButton(
-        onPressed: () {},
+        onPressed: () {
+          Navigator.of(context).pushNamed(CreateEventScreen.routeName);
+        },
         child: Icon(Icons.add),
       ),
       floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,

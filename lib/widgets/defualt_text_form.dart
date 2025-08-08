@@ -7,12 +7,14 @@ class DefualtTextForm extends StatelessWidget {
   TextEditingController? controller;
   void Function(String)?  onChanged;
   String? prefixIconImageName;
+  String? Function(String?)? volditer;
 
   DefualtTextForm({
     required this.hintText,
     this.controller,
     this.onChanged,
-    this.prefixIconImageName
+    this.prefixIconImageName,
+    this.volditer
   });
 
 
@@ -27,6 +29,7 @@ class DefualtTextForm extends StatelessWidget {
         prefixIcon: prefixIconImageName == null ? null :
         SvgPicture.asset('assets/icons/$prefixIconImageName.svg' , height: 24 , width: 24, fit: BoxFit.scaleDown,)
       ),
+      validator: volditer,
       
     );
   }

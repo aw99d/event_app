@@ -15,7 +15,11 @@ class ProfileHeader extends StatelessWidget {
         child: Row(
         
           children: [
-            Image.asset('assets/image/profileimage.png'),
+            Image.asset('assets/image/profileimage.png' ,
+            
+            height: MediaQuery.sizeOf(context).height * 0.12,
+            fit: BoxFit.fill,
+            ),
             
 
             SizedBox(width: 16),

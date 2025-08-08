@@ -13,6 +13,18 @@ class AppThem {
 
 
   static ThemeData lightTheme = ThemeData(
+
+appBarTheme: AppBarTheme(
+  backgroundColor: backgroundLight,
+  centerTitle: true,
+  foregroundColor: primaryColor,
+  titleTextStyle: TextStyle(
+    fontSize: 20,
+    fontWeight: FontWeight.w500,
+    color: primaryColor
+  )
+),
+
     bottomNavigationBarTheme: BottomNavigationBarThemeData(
       backgroundColor: primaryColor,
       selectedItemColor: wihte,
