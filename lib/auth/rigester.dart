@@ -1,29 +1,31 @@
 import 'package:event_app/auth/login.dart';
 import 'package:event_app/firebase-serviec.dart';
 import 'package:event_app/home_screen.dart';
+import 'package:event_app/ui_utils.dart';
 import 'package:event_app/widgets/defualt_elevated_button.dart';
 import 'package:event_app/widgets/defualt_text_form.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 
 class RigisterScreen extends StatefulWidget {
- static const String routeName = 'rigister';
+  static const String routeName = 'rigister';
 
   @override
   State<RigisterScreen> createState() => _RigisterScreenState();
 }
 
 class _RigisterScreenState extends State<RigisterScreen> {
-   TextEditingController emailController = TextEditingController();
+  TextEditingController emailController = TextEditingController();
 
-   TextEditingController nameController = TextEditingController();
+  TextEditingController nameController = TextEditingController();
 
   TextEditingController passwordController = TextEditingController();
-   GlobalKey<FormState> formKey = GlobalKey<FormState>();
+  GlobalKey<FormState> formKey = GlobalKey<FormState>();
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        resizeToAvoidBottomInset: false,
+      resizeToAvoidBottomInset: false,
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 16),
         child: Form(
@@ -37,27 +39,27 @@ class _RigisterScreenState extends State<RigisterScreen> {
                 fit: BoxFit.fill,
               ),
               SizedBox(height: 24),
-                DefualtTextForm(
+              DefualtTextForm(
                 hintText: 'Name',
                 controller: nameController,
                 prefixIconImageName: 'name',
-                 volditer: (value){
-                  if(value == null || value.length < 3){
+                volditer: (value) {
+                  if (value == null || value.length < 3) {
                     return ' Invalid Name';
                   }
-                  return null ;
+                  return null;
                 },
               ),
-                   SizedBox(height: 16),
+              SizedBox(height: 16),
               DefualtTextForm(
                 hintText: 'email',
                 controller: emailController,
                 prefixIconImageName: 'email',
-                 volditer: (value){
-                  if(value == null || value.length < 5){
+                volditer: (value) {
+                  if (value == null || value.length < 5) {
                     return ' Invalid Email';
                   }
-                  return null ;
+                  return null;
                 },
               ),
               SizedBox(height: 16),
@@ -65,20 +67,20 @@ class _RigisterScreenState extends State<RigisterScreen> {
                 hintText: 'password',
                 controller: passwordController,
                 prefixIconImageName: 'password',
-                   volditer: (value){
-                  if(value == null || value.length < 8){
+                volditer: (value) {
+                  if (value == null || value.length < 8) {
                     return ' Password Is Must Be At Least  8 Characters';
                   }
-                  return null ;
+                  return null;
                 },
                 isPassword: true,
               ),
               SizedBox(height: 24),
               DefualtElevatedButton(
                 label: 'Create Account',
-                onPressed:rigister
+                onPressed: rigister,
               ),
-          
+
               SizedBox(height: 20),
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
@@ -87,10 +89,13 @@ class _RigisterScreenState extends State<RigisterScreen> {
                     'Already Have Account  ?',
                     style: Theme.of(context).textTheme.titleMedium,
                   ),
-                  TextButton(onPressed: () 
-                  
-                => Navigator.of(context).pushReplacementNamed(LoginScreen.routeName)
-                  , child: Text(' Login')),
+                  TextButton(
+                    onPressed:
+                        () => Navigator.of(
+                          context,
+                        ).pushReplacementNamed(LoginScreen.routeName),
+                    child: Text(' Login'),
+                  ),
                 ],
               ),
             ],
@@ -100,11 +105,23 @@ class _RigisterScreenState extends State<RigisterScreen> {
     );
   }
 
-  void rigister(){
-   if(formKey.currentState!.validate()){
-     FirebaseServiec.register(name: nameController.text, email: emailController.text, password: passwordController.text).then((user){
-      Navigator.of(context).pushReplacementNamed(HomeScreen.routeName);
-    });
-   }
+  void rigister() {
+    if (formKey.currentState!.validate()) {
+      FirebaseServiec.register(
+        name: nameController.text,
+        email: emailController.text,
+        password: passwordController.text,
+      ).then((user) {
+        Navigator.of(
+          context,
+        ).pushReplacementNamed(HomeScreen.routeName);
+      }).catchError((error){
+           String? errorMessage;
+          if(error is FirebaseAuthException){
+          errorMessage = error.message;
+          }
+          UiUtils.showErrorMessage(errorMessage);
+        });
+    }
   }
 }

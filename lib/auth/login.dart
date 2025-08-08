@@ -1,7 +1,7 @@
-
 import 'package:event_app/auth/rigester.dart';
 import 'package:event_app/firebase-serviec.dart';
 import 'package:event_app/home_screen.dart';
+import 'package:event_app/ui_utils.dart';
 import 'package:event_app/widgets/defualt_elevated_button.dart';
 import 'package:event_app/widgets/defualt_text_form.dart';
 import 'package:firebase_core/firebase_core.dart';
@@ -41,11 +41,11 @@ class _LoginScreenState extends State<LoginScreen> {
                 hintText: 'email',
                 controller: emailController,
                 prefixIconImageName: 'email',
-                volditer: (value){
-                  if(value == null || value.length < 5){
+                volditer: (value) {
+                  if (value == null || value.length < 5) {
                     return ' Invalid Email';
                   }
-                  return null ;
+                  return null;
                 },
               ),
               SizedBox(height: 16),
@@ -53,20 +53,17 @@ class _LoginScreenState extends State<LoginScreen> {
                 hintText: 'password',
                 controller: passwordController,
                 prefixIconImageName: 'password',
-                 volditer: (value){
-                  if(value == null || value.length < 8){
+                volditer: (value) {
+                  if (value == null || value.length < 8) {
                     return ' Password Is Must Be At Least  8 Characters';
                   }
-                  return null ;
+                  return null;
                 },
                 isPassword: true,
               ),
               SizedBox(height: 24),
-              DefualtElevatedButton(
-                label: 'Login',
-                onPressed: login
-              ),
-          
+              DefualtElevatedButton(label: 'Login', onPressed: login),
+
               SizedBox(height: 20),
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
@@ -75,10 +72,13 @@ class _LoginScreenState extends State<LoginScreen> {
                     'Don’t Have Account ?',
                     style: Theme.of(context).textTheme.titleMedium,
                   ),
-                  TextButton(onPressed: ()
-                  => Navigator.of(context).pushReplacementNamed(RigisterScreen.routeName)
-                  
-                  , child: Text(' Create Account')),
+                  TextButton(
+                    onPressed:
+                        () => Navigator.of(
+                          context,
+                        ).pushReplacementNamed(RigisterScreen.routeName),
+                    child: Text(' Create Account'),
+                  ),
                 ],
               ),
             ],
@@ -89,10 +89,19 @@ class _LoginScreenState extends State<LoginScreen> {
   }
 
   void login() {
-   if(formKey.currentState!.validate()){
-     FirebaseServiec.login(email: emailController.text, password: passwordController.text).then((user){
-      Navigator.of(context).pushReplacementNamed(HomeScreen.routeName);
-    });
-   }
+    if (formKey.currentState!.validate()) {
+      FirebaseServiec.login(
+        email: emailController.text,
+        password: passwordController.text,
+      ).then((user) {
+        Navigator.of(context).pushReplacementNamed(HomeScreen.routeName);
+      }).catchError((error){
+        String? errorMessage;
+        if(error is FirebaseException){
+        errorMessage =  error.message;
+        }
+        UiUtils.showErrorMessage(errorMessage);
+      });
+    }
   }
 }
