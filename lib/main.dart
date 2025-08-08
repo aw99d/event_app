@@ -1,4 +1,6 @@
 import 'package:event_app/app_them.dart';
+import 'package:event_app/auth/login.dart';
+import 'package:event_app/auth/rigester.dart';
 import 'package:event_app/home_screen.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -23,8 +25,10 @@ class EventApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       routes: {
         HomeScreen.routeName: (context) => HomeScreen(),
+         LoginScreen.routeName :(context)=> LoginScreen(),
+         RigisterScreen.routeName :(context) => RigisterScreen()
       },
-      initialRoute: HomeScreen.routeName,
+      initialRoute:  LoginScreen.routeName,
       theme: AppThem.lightTheme,
       darkTheme: AppThem.darkTheme,
       themeMode: ThemeMode.light, 

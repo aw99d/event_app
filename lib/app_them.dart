@@ -26,7 +26,66 @@ class AppThem {
       shape: CircleBorder(
         side: BorderSide(color: wihte, width: 5),
     ),
+  ),
+
+  inputDecorationTheme: InputDecorationTheme(
+    hintStyle: TextStyle(
+      fontSize:  16 ,
+      fontWeight: FontWeight.w500,
+      color: gray,
+      
+    ),
+    enabledBorder: OutlineInputBorder(
+      borderSide: BorderSide(width: 1 , color: gray),
+      borderRadius: BorderRadius.circular(16)
+    ),
+    focusedBorder: OutlineInputBorder(
+      borderRadius: BorderRadius.circular(16),
+      borderSide: BorderSide(width: 1, color: gray)
+    ),
+    errorBorder: OutlineInputBorder(
+      borderRadius: BorderRadius.circular(16),
+      borderSide: BorderSide(width: 1, color: red)
+    ),
+     focusedErrorBorder: OutlineInputBorder(
+      borderRadius: BorderRadius.circular(16),
+      borderSide: BorderSide(width: 1, color: red)
+    ),
+    
+  ),
+
+elevatedButtonTheme: ElevatedButtonThemeData(
+  style: ElevatedButton.styleFrom(
+    backgroundColor: primaryColor,
+    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16))
+  ),
+),
+
+textButtonTheme: TextButtonThemeData(
+  style: TextButton.styleFrom(
+    foregroundColor: primaryColor,
+    textStyle: TextStyle(
+      fontSize: 16,
+      fontWeight: FontWeight.bold,
+      fontStyle: FontStyle.italic,
+      decoration: TextDecoration.underline
+    )
   )
+),
+
+textTheme: TextTheme(
+  labelLarge: TextStyle(
+     fontSize: 20,
+     fontWeight: FontWeight.w500,
+     color:wihte
+  ),
+    titleMedium: TextStyle(
+     fontSize: 16,
+     fontWeight: FontWeight.w500,
+     color:black
+  ),
+)
+
   );
 
   static ThemeData darkTheme = ThemeData();
