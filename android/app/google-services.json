@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "969151091939",
+    "project_id": "event-app-7720b",
+    "storage_bucket": "event-app-7720b.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:969151091939:android:de9209a9e21fc4edd1a1d6",
+        "android_client_info": {
+          "package_name": "com.example.event_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBr37Kb-d6-cozC32UQuL45qq-MfNOioqI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
