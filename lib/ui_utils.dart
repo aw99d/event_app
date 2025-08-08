@@ -12,7 +12,7 @@ class UiUtils {
         textColor: AppThem.wihte,
         fontSize: 16.0
     );
-  static void showErrorMessage(String? message)=> Fluttertoast.showToast(
+  static void showErrorMessage([String? message])=> Fluttertoast.showToast(
         msg: message ?? 'SomeThing is wrong',
         toastLength: Toast.LENGTH_LONG,
         gravity: ToastGravity.BOTTOM,
