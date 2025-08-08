@@ -1,7 +1,12 @@
 import 'package:event_app/app_them.dart';
+import 'package:event_app/models/event_model.dart';
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 
 class EventItem extends StatelessWidget {
+
+  EventModel eventModel;
+  EventItem(this.eventModel);
   @override
   Widget build(BuildContext context) {
     Size screenSize = MediaQuery.sizeOf(context);
@@ -12,7 +17,7 @@ class EventItem extends StatelessWidget {
           borderRadius: BorderRadius.circular(16),
 
           child: Image.asset(
-            'assets/image/meeting.png',
+            'assets/image/${eventModel.cotegery.imageName}.png',
             height: screenSize.height * 0.23,
             width: double.infinity,
             fit: BoxFit.fill,
@@ -29,14 +34,14 @@ class EventItem extends StatelessWidget {
           child: Column(
             children: [
               Text(
-                '21',
+                '${eventModel.dateTime.day}',
                 style: textTheme.labelLarge!.copyWith(
                   fontWeight: FontWeight.bold,
                   color: AppThem.primaryColor,
                 ),
               ),
               Text(
-                'Nav',
+               DateFormat('MMM').format(eventModel.dateTime),
                 style: textTheme.titleSmall!.copyWith(
                   fontWeight: FontWeight.bold,
                   color: AppThem.primaryColor,
@@ -59,7 +64,7 @@ class EventItem extends StatelessWidget {
               children: [
                 Expanded(
                   child: Text(
-                    'Meeting for Updating The Development Method  , ',
+                    '${eventModel.title} ',
                     style: textTheme.titleSmall!.copyWith(
                       color: AppThem.black,
                   

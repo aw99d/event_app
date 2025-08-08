@@ -20,4 +20,11 @@ class FirebaseServiec {
      event.id = doc.id;
      return doc.set(event);
   }
+
+  static Future<List<EventModel>> getEvents() async{
+     CollectionReference<EventModel> eventCollection = getEventCollection();
+     QuerySnapshot<EventModel> querySnapshot = await eventCollection.orderBy('timestemp').get();
+     return querySnapshot.docs.map((dotSnpshot)=> dotSnpshot.data()).toList();
+
+  }
 }

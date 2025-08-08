@@ -5,6 +5,8 @@ import 'package:flutter/material.dart';
 
 class HomeHeader extends StatefulWidget {
 
+   void Function(CotegeryModels?) fliterEvents;
+  HomeHeader({required this.fliterEvents});
   @override
   State<HomeHeader> createState() => _HomeHeaderState();
 }
@@ -16,11 +18,14 @@ class _HomeHeaderState extends State<HomeHeader> {
   Widget build(BuildContext context) {
     TextTheme textTheme = Theme.of(context).textTheme;
     return Container(
-      decoration: BoxDecoration(color: AppThem.primaryColor ,
-      borderRadius: BorderRadius.only(bottomLeft: Radius.circular(24) , bottomRight: Radius.circular(24))
-      
+      decoration: BoxDecoration(
+        color: AppThem.primaryColor,
+        borderRadius: BorderRadius.only(
+          bottomLeft: Radius.circular(24),
+          bottomRight: Radius.circular(24),
+        ),
       ),
-      padding: EdgeInsets.only( left: 16 , bottom: 16),
+      padding: EdgeInsets.only(left: 16, bottom: 16),
       child: SafeArea(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -31,23 +36,23 @@ class _HomeHeaderState extends State<HomeHeader> {
             DefaultTabController(
               length: CotegeryModels.Cotegerys.length + 1,
               child: TabBar(
-                onTap: (index){
-                  if(currentIndex == index)return;
+                onTap: (index) {
+                  if (currentIndex == index) return;
                   currentIndex = index;
-                  setState(() {
-                    
-                  });
+                  CotegeryModels? selectedCotegery =
+                      currentIndex == 0
+                          ? null
+                          : CotegeryModels.Cotegerys[currentIndex - 1];
+                          widget.fliterEvents(selectedCotegery);
+                  setState(() {});
                 },
                 isScrollable: true,
-               indicatorColor: Colors.transparent,
-               dividerColor: Colors.transparent,
-               tabAlignment: TabAlignment.start,
-               labelPadding: EdgeInsets.only(right: 5),
+                indicatorColor: Colors.transparent,
+                dividerColor: Colors.transparent,
+                tabAlignment: TabAlignment.start,
+                labelPadding: EdgeInsets.only(right: 5),
                 tabs: [
-                  
-
-
-               TabItam(
+                  TabItam(
                     icon: Icons.ac_unit,
                     isSelected: currentIndex == 0,
                     label: 'All',
@@ -56,21 +61,18 @@ class _HomeHeaderState extends State<HomeHeader> {
                     unSelectedForrgrounColor: AppThem.wihte,
                   ),
 
-
-
-                 ...CotegeryModels.Cotegerys.map((Cotegery) => TabItam(
-                    icon: Cotegery.icon,
-                    isSelected: currentIndex == CotegeryModels.Cotegerys.indexOf(Cotegery) + 1,
-                    label: Cotegery.name,
-                    isSelectedForrgrounColor: AppThem.primaryColor,
-                    selectedBackGroundColor: AppThem.wihte,
-                    unSelectedForrgrounColor: AppThem.wihte,
+                  ...CotegeryModels.Cotegerys.map(
+                    (Cotegery) => TabItam(
+                      icon: Cotegery.icon,
+                      isSelected:
+                          currentIndex ==
+                          CotegeryModels.Cotegerys.indexOf(Cotegery) + 1,
+                      label: Cotegery.name,
+                      isSelectedForrgrounColor: AppThem.primaryColor,
+                      selectedBackGroundColor: AppThem.wihte,
+                      unSelectedForrgrounColor: AppThem.wihte,
+                    ),
                   ),
-                  
-                  
-                  
-                  
-                 )
                 ],
               ),
             ),

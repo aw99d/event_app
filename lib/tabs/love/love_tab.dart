@@ -19,14 +19,14 @@ class LoveTab extends StatelessWidget {
 
           SizedBox(height: 16),
 
-          Expanded(
-            child: ListView.separated(
-              padding: EdgeInsets.symmetric(horizontal: 16),
-              itemBuilder: (_, index) => EventItem(),
-              separatorBuilder: (_, _) => SizedBox(height: 16),
-              itemCount: 15,
-            ),
-          ),
+          // Expanded(
+          //   child: ListView.separated(
+          //     padding: EdgeInsets.symmetric(horizontal: 16),
+          //     itemBuilder: (_, index) => EventItem(),
+          //     separatorBuilder: (_, _) => SizedBox(height: 16),
+          //     itemCount: 15,
+          //   ),
+          // ),
         ],
       ),
     );
