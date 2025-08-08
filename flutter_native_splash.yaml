@@ -1,0 +1,15 @@
+flutter_native_splash:
+
+  color: "#F2FEFF"
+  image: assets/image/logo.png
+  branding: assets/image/brond.png
+  branding_bottom_padding: 24
+
+
+
+  android_12:
+    image: assets/image/logo12.png
+    color: "#F2FEFF"
+    branding: assets/image/brond.png
+    branding_bottom_padding: 24
+
