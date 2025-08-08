@@ -36,12 +36,12 @@ class AppThem {
       
     ),
     enabledBorder: OutlineInputBorder(
-      borderSide: BorderSide(width: 1 , color: gray),
+      borderSide: BorderSide(width: 1 , color: primaryColor),
       borderRadius: BorderRadius.circular(16)
     ),
     focusedBorder: OutlineInputBorder(
       borderRadius: BorderRadius.circular(16),
-      borderSide: BorderSide(width: 1, color: gray)
+      borderSide: BorderSide(width: 1, color:primaryColor)
     ),
     errorBorder: OutlineInputBorder(
       borderRadius: BorderRadius.circular(16),
@@ -84,6 +84,16 @@ textTheme: TextTheme(
      fontWeight: FontWeight.w500,
      color:black
   ),
+  headlineMedium: TextStyle(
+    fontSize: 24,
+    fontWeight: FontWeight.bold,
+    color: wihte
+  ),
+  titleSmall: TextStyle(
+    fontSize: 16,
+    fontWeight: FontWeight.w400,
+    color: wihte
+  )
 )
 
   );

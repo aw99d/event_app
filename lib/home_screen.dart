@@ -1,6 +1,6 @@
 import 'package:event_app/app_them.dart';
 import 'package:event_app/nav_bar_icons.dart';
-import 'package:event_app/tabs/home_tab.dart';
+import 'package:event_app/tabs/home/home_tab.dart';
 
 import 'package:event_app/tabs/love_tab.dart';
 

@@ -28,7 +28,7 @@ class EventApp extends StatelessWidget {
          LoginScreen.routeName :(context)=> LoginScreen(),
          RigisterScreen.routeName :(context) => RigisterScreen()
       },
-      initialRoute:  LoginScreen.routeName,
+      initialRoute:  HomeScreen.routeName,
       theme: AppThem.lightTheme,
       darkTheme: AppThem.darkTheme,
       themeMode: ThemeMode.light, 
