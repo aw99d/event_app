@@ -6,6 +6,7 @@ import 'package:event_app/tabs/home/tab_itam.dart';
 import 'package:event_app/ui_utils.dart';
 import 'package:event_app/widgets/defualt_elevated_button.dart';
 import 'package:event_app/widgets/defualt_text_form.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -232,13 +233,14 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
         selectedTime != null) {}
     DateTime dateTime = DateTime(
       selectedData!.year,
-      selectedData!.month,
+      selectedData!.month, 
       selectedData!.day,
       selectedTime!.hour,
       selectedTime!.minute,
     );
 
     EventModel event = EventModel(
+      userId: FirebaseAuth.instance.currentUser!.uid,
       cotegery: selectedCotegeryModels,
       title: titleEditingController.text,
       dateTime: dateTime,

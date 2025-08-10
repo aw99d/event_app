@@ -51,6 +51,7 @@ class FirebaseServiec {
       id: credential.user!.uid,
       name: name,
       email: email,
+      favouriteIds: [],
     );
     CollectionReference<UserModel> userCollection = getUserCollection();
     await userCollection.doc(user.id).set(user);
@@ -73,6 +74,18 @@ static Future<UserModel> login(
 }
 
 static Future<void> logout()=>FirebaseAuth.instance.signOut();
+
+
+
+static Future<void> addEventToFavourite(String eventId) async {
+CollectionReference<UserModel> userCollection = getUserCollection();
+  DocumentReference<UserModel> userDoc =   userCollection.doc(FirebaseAuth.instance.currentUser!.uid);
+  userDoc.update(
+    {
+      'favouriteIds': [eventId],
+    }
+  );
+}
 
 
 }

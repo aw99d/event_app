@@ -30,7 +30,7 @@ class EventApp extends StatelessWidget {
 
 
       },
-      initialRoute:  LoginScreen.routeName ,
+      initialRoute:  HomeScreen.routeName ,
       theme: AppThem.lightTheme,
       darkTheme: AppThem.darkTheme,
       themeMode: ThemeMode.light, 
