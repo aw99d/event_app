@@ -12,7 +12,7 @@ UserModel.fromJson(Map <String , dynamic> json) : this(
 id: json['id'],
 name: json['name'],
 email: json['email'],
-favouriteIds: json['favouriteIds'],
+favouriteIds: (json['favouriteIds'] as List).cast<String>(),
 
 );
 

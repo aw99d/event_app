@@ -1,21 +1,25 @@
 import 'package:event_app/app_them.dart';
 import 'package:event_app/models/cotegery_models.dart';
+import 'package:event_app/providers/evenrs_providers.dart';
 import 'package:event_app/tabs/home/tab_itam.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 class HomeHeader extends StatefulWidget {
 
-   void Function(CotegeryModels?) fliterEvents;
-  HomeHeader({required this.fliterEvents});
+
+
   @override
   State<HomeHeader> createState() => _HomeHeaderState();
 }
 
 class _HomeHeaderState extends State<HomeHeader> {
+   
   int currentIndex = 0;
 
   @override
   Widget build(BuildContext context) {
+     EvenrsProviders evenrsProviders =  Provider.of<EvenrsProviders>(context);
     TextTheme textTheme = Theme.of(context).textTheme;
     return Container(
       decoration: BoxDecoration(
@@ -43,7 +47,7 @@ class _HomeHeaderState extends State<HomeHeader> {
                       currentIndex == 0
                           ? null
                           : CotegeryModels.Cotegerys[currentIndex - 1];
-                          widget.fliterEvents(selectedCotegery);
+                          evenrsProviders.fliterEvents(selectedCotegery);
                   setState(() {});
                 },
                 isScrollable: true,

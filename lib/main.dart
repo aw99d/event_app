@@ -2,15 +2,17 @@ import 'package:event_app/app_them.dart';
 import 'package:event_app/auth/login.dart';
 import 'package:event_app/auth/rigester.dart';
 import 'package:event_app/home_screen.dart';
+import 'package:event_app/providers/evenrs_providers.dart';
 import 'package:event_app/tabs/event-screen/create_event_screen.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 Future <void> main() async{
   WidgetsFlutterBinding.ensureInitialized();
 await Firebase.initializeApp();
-runApp(EventApp());
+runApp(ChangeNotifierProvider(create: (_) => EvenrsProviders()..getEvents(), child: EventApp()));
 
 }
 
