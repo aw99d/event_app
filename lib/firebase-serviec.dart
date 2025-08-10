@@ -82,7 +82,17 @@ CollectionReference<UserModel> userCollection = getUserCollection();
   DocumentReference<UserModel> userDoc =   userCollection.doc(FirebaseAuth.instance.currentUser!.uid);
   userDoc.update(
     {
-      'favouriteIds': [eventId],
+      'favouriteIds': FieldValue.arrayUnion([eventId]),
+    }
+  );
+}
+
+static Future<void> removeEventToFavourite(String eventId) async {
+CollectionReference<UserModel> userCollection = getUserCollection();
+  DocumentReference<UserModel> userDoc =   userCollection.doc(FirebaseAuth.instance.currentUser!.uid);
+  userDoc.update(
+    {
+      'favouriteIds': FieldValue.arrayRemove([eventId]),
     }
   );
 }
