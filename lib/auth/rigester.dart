@@ -1,11 +1,13 @@
 import 'package:event_app/auth/login.dart';
 import 'package:event_app/firebase-serviec.dart';
 import 'package:event_app/home_screen.dart';
+import 'package:event_app/providers/user_provider.dart';
 import 'package:event_app/ui_utils.dart';
 import 'package:event_app/widgets/defualt_elevated_button.dart';
 import 'package:event_app/widgets/defualt_text_form.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 class RigisterScreen extends StatefulWidget {
   static const String routeName = 'rigister';
@@ -112,6 +114,7 @@ class _RigisterScreenState extends State<RigisterScreen> {
         email: emailController.text,
         password: passwordController.text,
       ).then((user) {
+      Provider.of<UserProvider>(context ,listen: false).updateUserCurrent(user);
         Navigator.of(
           context,
         ).pushReplacementNamed(HomeScreen.routeName);

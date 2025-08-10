@@ -1,11 +1,13 @@
 import 'package:event_app/auth/rigester.dart';
 import 'package:event_app/firebase-serviec.dart';
 import 'package:event_app/home_screen.dart';
+import 'package:event_app/providers/user_provider.dart';
 import 'package:event_app/ui_utils.dart';
 import 'package:event_app/widgets/defualt_elevated_button.dart';
 import 'package:event_app/widgets/defualt_text_form.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 class LoginScreen extends StatefulWidget {
   static const String routeName = 'login';
@@ -94,6 +96,7 @@ class _LoginScreenState extends State<LoginScreen> {
         email: emailController.text,
         password: passwordController.text,
       ).then((user) {
+         Provider.of<UserProvider>(context , listen: false).updateUserCurrent(user);
         Navigator.of(context).pushReplacementNamed(HomeScreen.routeName);
       }).catchError((error){
         String? errorMessage;

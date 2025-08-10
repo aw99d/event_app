@@ -3,9 +3,11 @@ import 'dart:ffi';
 import 'package:event_app/app_them.dart';
 import 'package:event_app/auth/login.dart';
 import 'package:event_app/firebase-serviec.dart';
+import 'package:event_app/providers/user_provider.dart';
 import 'package:event_app/tabs/profile/profile_header.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 class ProfileTab extends StatelessWidget {
   List<Language> languages = [
@@ -40,7 +42,7 @@ class ProfileTab extends StatelessWidget {
                     ),
                     Container(
                       padding: EdgeInsets.symmetric(horizontal: 16),
-          
+
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(16),
                         border: Border.all(color: AppThem.primaryColor),
@@ -69,7 +71,7 @@ class ProfileTab extends StatelessWidget {
                     ),
                   ],
                 ),
-          
+
                 SizedBox(height: 16),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -81,7 +83,7 @@ class ProfileTab extends StatelessWidget {
                         fontWeight: FontWeight.bold,
                       ),
                     ),
-          
+
                     Switch(
                       value: true,
                       onChanged: (value) {},
@@ -91,9 +93,16 @@ class ProfileTab extends StatelessWidget {
                 ),
                 Spacer(),
                 InkWell(
-                  onTap: (){
-                    FirebaseServiec.logout().then((_){
-                      Navigator.of(context).pushReplacementNamed(LoginScreen.routeName);
+                  onTap: () {
+                    FirebaseServiec.logout().then((_) {
+                      Navigator.of(context)
+                          .pushReplacementNamed(LoginScreen.routeName)
+                          .then(
+                            (_) => Provider.of<UserProvider>(
+                              context,
+                              listen: false
+                            ).updateUserCurrent(null),
+                          );
                     });
                   },
                   child: Container(

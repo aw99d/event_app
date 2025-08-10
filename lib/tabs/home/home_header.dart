@@ -1,6 +1,7 @@
 import 'package:event_app/app_them.dart';
 import 'package:event_app/models/cotegery_models.dart';
 import 'package:event_app/providers/evenrs_providers.dart';
+import 'package:event_app/providers/user_provider.dart';
 import 'package:event_app/tabs/home/tab_itam.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -35,7 +36,7 @@ class _HomeHeaderState extends State<HomeHeader> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text('Welcome Back ✨', style: textTheme.titleSmall),
-            Text('John Safwat', style: textTheme.headlineMedium),
+            Text(Provider.of<UserProvider>(context).currentUser!.name, style: textTheme.headlineMedium),
             SizedBox(height: 16),
             DefaultTabController(
               length: CotegeryModels.Cotegerys.length + 1,
