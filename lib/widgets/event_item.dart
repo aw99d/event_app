@@ -1,7 +1,10 @@
 import 'package:event_app/app_them.dart';
 import 'package:event_app/models/event_model.dart';
+import 'package:event_app/providers/evenrs_providers.dart';
+import 'package:event_app/providers/user_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:provider/provider.dart';
 
 class EventItem extends StatelessWidget {
 
@@ -9,6 +12,8 @@ class EventItem extends StatelessWidget {
   EventItem(this.eventModel);
   @override
   Widget build(BuildContext context) {
+    UserProvider userProvider = Provider.of<UserProvider>(context);
+   bool isFov =  userProvider.checkEvent(eventModel.id);
     Size screenSize = MediaQuery.sizeOf(context);
     TextTheme textTheme = Theme.of(context).textTheme;
     return Stack(
@@ -82,9 +87,17 @@ class EventItem extends StatelessWidget {
   
 
                 InkWell(
-                  onTap: () {},
+                  onTap: () {
+                    if(isFov){
+                    userProvider.removeFovourite(eventModel.id);
+                    Provider.of<EvenrsProviders>(context , listen: false).filterFavouriteEvents(userProvider.currentUser!.favouriteIds);
+                    }else{
+                      userProvider.updateFovourite(eventModel.id);
+                      
+                    }
+                  },
                   child: Icon(
-                    Icons.favorite_rounded,
+                    isFov ? Icons.favorite_rounded :Icons.favorite_border_outlined,
                     size: 24,
                     color: AppThem.primaryColor,
                   ),

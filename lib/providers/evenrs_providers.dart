@@ -28,6 +28,11 @@ desplayEvents =allEvents;
 
 
 
+void filterFavouriteEvents(List<String> favIds) {
+
+  favouriteEvents = allEvents.where((event) => favIds.contains(event.id)).toList();
+  notifyListeners();
+} 
 
 
-}
+} 
