@@ -1,6 +1,9 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:event_app/app_them.dart';
+import 'package:event_app/providers/setiings_providers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:provider/provider.dart';
 
 class DefualtTextForm extends StatefulWidget {
   String hintText;
@@ -27,9 +30,12 @@ class _DefualtTextFormState extends State<DefualtTextForm> {
  late bool isObscur = widget.isPassword;
   @override
   Widget build(BuildContext context) {
+  
+
     return TextFormField(
       controller: widget.controller,
       onChanged: widget.onChanged,
+      style: Theme.of(context).textTheme.titleMedium,
       decoration: InputDecoration(
         hintText: widget.hintText,
         prefixIcon:

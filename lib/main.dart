@@ -3,6 +3,7 @@ import 'package:event_app/auth/login.dart';
 import 'package:event_app/auth/rigester.dart';
 import 'package:event_app/home_screen.dart';
 import 'package:event_app/providers/evenrs_providers.dart';
+import 'package:event_app/providers/setiings_providers.dart';
 import 'package:event_app/providers/user_provider.dart';
 import 'package:event_app/tabs/event-screen/create_event_screen.dart';
 import 'package:firebase_core/firebase_core.dart';
@@ -18,6 +19,7 @@ Future<void> main() async {
       providers: [
         ChangeNotifierProvider(create: (_) => EvenrsProviders()..getEvents()),
         ChangeNotifierProvider(create: (_) => UserProvider()),
+        ChangeNotifierProvider(create: (_) => SetiingsProviders()),
       ],
       child: EventApp(),
     ),
@@ -25,8 +27,10 @@ Future<void> main() async {
 }
 
 class EventApp extends StatelessWidget {
+ 
   @override
   Widget build(BuildContext context) {
+     SetiingsProviders settingsProviders = Provider.of<SetiingsProviders>(context);
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       routes: {
@@ -38,7 +42,7 @@ class EventApp extends StatelessWidget {
       initialRoute: LoginScreen.routeName,
       theme: AppThem.lightTheme,
       darkTheme: AppThem.darkTheme,
-      themeMode: ThemeMode.light,
+      themeMode: settingsProviders.themeMode,
     );
   }
 }

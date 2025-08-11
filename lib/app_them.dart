@@ -13,7 +13,7 @@ class AppThem {
 
 
   static ThemeData lightTheme = ThemeData(
-
+scaffoldBackgroundColor: backgroundLight,
 appBarTheme: AppBarTheme(
   backgroundColor: backgroundLight,
   centerTitle: true,
@@ -110,6 +110,102 @@ textTheme: TextTheme(
 
   );
 
-  static ThemeData darkTheme = ThemeData();
+  static ThemeData darkTheme = ThemeData(
+    scaffoldBackgroundColor: backgroundDark,
+    
+appBarTheme: AppBarTheme(
+  backgroundColor: backgroundDark,
+  centerTitle: true,
+  foregroundColor: primaryColor,
+  titleTextStyle: TextStyle(
+    fontSize: 20,
+    fontWeight: FontWeight.w500,
+    color: primaryColor
+  )
+),
+
+    bottomNavigationBarTheme: BottomNavigationBarThemeData(
+      backgroundColor: backgroundDark,
+      selectedItemColor: wihte,
+      unselectedItemColor: wihte,
+  
+      type: BottomNavigationBarType.fixed,
+    ),
+    floatingActionButtonTheme: FloatingActionButtonThemeData(
+      backgroundColor: backgroundDark,
+      foregroundColor: wihte,
+      shape: CircleBorder(
+        side: BorderSide(color: wihte, width: 5),
+    ),
+  ),
+
+  inputDecorationTheme: InputDecorationTheme(
+    hintStyle: TextStyle(
+      fontSize:  16 ,
+      fontWeight: FontWeight.w500,
+      color: wihte,
+      
+    ),
+    enabledBorder: OutlineInputBorder(
+      borderSide: BorderSide(width: 1 , color: primaryColor),
+      borderRadius: BorderRadius.circular(16)
+    ),
+    focusedBorder: OutlineInputBorder(
+      borderRadius: BorderRadius.circular(16),
+      borderSide: BorderSide(width: 1, color:primaryColor)
+    ),
+    errorBorder: OutlineInputBorder(
+      borderRadius: BorderRadius.circular(16),
+      borderSide: BorderSide(width: 1, color: red)
+    ),
+     focusedErrorBorder: OutlineInputBorder(
+      borderRadius: BorderRadius.circular(16),
+      borderSide: BorderSide(width: 1, color: red)
+    ),
+    
+  ),
+
+elevatedButtonTheme: ElevatedButtonThemeData(
+  style: ElevatedButton.styleFrom(
+    backgroundColor: primaryColor,
+    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16))
+  ),
+),
+
+textButtonTheme: TextButtonThemeData(
+  style: TextButton.styleFrom(
+    foregroundColor: primaryColor,
+    textStyle: TextStyle(
+      fontSize: 16,
+      fontWeight: FontWeight.bold,
+      fontStyle: FontStyle.italic,
+      decoration: TextDecoration.underline
+    )
+  )
+),
+
+textTheme: TextTheme(
+  labelLarge: TextStyle(
+     fontSize: 20,
+     fontWeight: FontWeight.w500,
+     color:wihte
+  ),
+    titleMedium: TextStyle(
+     fontSize: 16,
+     fontWeight: FontWeight.w500,
+     color: wihte,
+  ),
+  headlineMedium: TextStyle(
+    fontSize: 24,
+    fontWeight: FontWeight.bold,
+    color: wihte
+  ),
+  titleSmall: TextStyle(
+    fontSize: 16,
+    fontWeight: FontWeight.w400,
+    color: wihte
+  )
+)
+  );
     
 }

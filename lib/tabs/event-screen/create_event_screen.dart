@@ -2,6 +2,7 @@ import 'package:event_app/app_them.dart';
 import 'package:event_app/firebase-serviec.dart';
 import 'package:event_app/models/cotegery_models.dart';
 import 'package:event_app/models/event_model.dart';
+import 'package:event_app/providers/setiings_providers.dart';
 import 'package:event_app/tabs/home/tab_itam.dart';
 import 'package:event_app/ui_utils.dart';
 import 'package:event_app/widgets/defualt_elevated_button.dart';
@@ -11,6 +12,7 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:intl/intl.dart';
+import 'package:provider/provider.dart';
 
 class CreateEventScreen extends StatefulWidget {
   static const String routeName = 'event-screen';
@@ -33,6 +35,9 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
   @override
   Widget build(BuildContext context) {
     TextTheme textTheme = Theme.of(context).textTheme;
+    SetiingsProviders settingsProviders = Provider.of<SetiingsProviders>(
+      context,
+    );
     return Scaffold(
       appBar: AppBar(title: Text('Creat Event')),
 
@@ -75,14 +80,17 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
                               currentIndex ==
                               CotegeryModels.Cotegerys.indexOf(cotegery),
                           label: cotegery.name,
-                          isSelectedForrgrounColor: AppThem.wihte,
+                          isSelectedForrgrounColor:
+                              settingsProviders.isDarkMode
+                                  ? AppThem.black
+                                  : AppThem.wihte,
                           selectedBackGroundColor: AppThem.primaryColor,
                           unSelectedForrgrounColor: AppThem.primaryColor,
                         ),
                       ).toList(),
                 ),
               ),
-        
+
               Padding(
                 padding: const EdgeInsets.all(16),
                 child: Form(
@@ -93,7 +101,9 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
                       Text(
                         'Tile',
                         style: textTheme.titleMedium!.copyWith(
-                          color: AppThem.black,
+                          color: settingsProviders.isDarkMode
+                              ? AppThem.wihte
+                              : AppThem.black,
                           fontWeight: FontWeight.w500,
                         ),
                       ),
@@ -110,11 +120,13 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
                         },
                       ),
                       SizedBox(height: 16),
-        
+
                       Text(
                         'Description',
                         style: textTheme.titleMedium!.copyWith(
-                          color: AppThem.black,
+                          color: settingsProviders.isDarkMode
+                              ? AppThem.wihte
+                              : AppThem.black,
                           fontWeight: FontWeight.w500,
                         ),
                       ),
@@ -130,15 +142,25 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
                         },
                       ),
                       SizedBox(height: 16),
-        
+
                       Row(
                         children: [
-                          SvgPicture.asset('assets/icons/Calendar_Days.svg'),
+                          SvgPicture.asset(
+                            'assets/icons/Calendar_Days.svg',
+                            colorFilter: ColorFilter.mode(
+                              settingsProviders.isDarkMode
+                                  ? AppThem.wihte
+                                  : AppThem.black,
+                              BlendMode.srcIn,
+                            ),
+                          ),
                           SizedBox(width: 8),
                           Text(
                             'Calendar',
                             style: textTheme.titleMedium!.copyWith(
-                              color: AppThem.black,
+                              color: settingsProviders.isDarkMode
+                                  ? AppThem.wihte
+                                  : AppThem.black,
                               fontWeight: FontWeight.w500,
                             ),
                           ),
@@ -148,17 +170,18 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
                               DateTime? date = await showDatePicker(
                                 context: context,
                                 firstDate: DateTime.now(),
-                                lastDate: DateTime.now().add(Duration(days: 365)),
+                                lastDate: DateTime.now().add(
+                                  Duration(days: 365),
+                                ),
                                 initialEntryMode:
                                     DatePickerEntryMode.calendarOnly,
                               );
                               if (date != null) {
                                 selectedData = date;
-                                 setState(() {});
+                                setState(() {});
                               }
-                             
                             },
-        
+
                             child: Text(
                               selectedData == null
                                   ? 'Choose Date'
@@ -171,17 +194,24 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
                           ),
                         ],
                       ),
-        
+
                       SizedBox(height: 16),
-        
+
                       Row(
                         children: [
-                          SvgPicture.asset('assets/icons/Clock.svg'),
+                          SvgPicture.asset('assets/icons/Clock.svg' ,  colorFilter: ColorFilter.mode(
+                              settingsProviders.isDarkMode
+                                  ? AppThem.wihte
+                                  : AppThem.black,
+                              BlendMode.srcIn,
+                            ),),
                           SizedBox(width: 8),
                           Text(
                             'Event Time',
                             style: textTheme.titleMedium!.copyWith(
-                              color: AppThem.black,
+                              color: settingsProviders.isDarkMode
+                                  ? AppThem.wihte
+                                  : AppThem.black,
                               fontWeight: FontWeight.w500,
                             ),
                           ),
@@ -192,7 +222,7 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
                                 context: context,
                                 initialTime: TimeOfDay.now(),
                               );
-        
+
                               if (time != null) {
                                 selectedTime = time;
                                 setState(() {});
@@ -211,7 +241,7 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
                         ],
                       ),
                       SizedBox(height: 24),
-        
+
                       DefualtElevatedButton(
                         label: 'Add Event',
                         onPressed: createEvent,
@@ -233,7 +263,7 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
         selectedTime != null) {}
     DateTime dateTime = DateTime(
       selectedData!.year,
-      selectedData!.month, 
+      selectedData!.month,
       selectedData!.day,
       selectedTime!.hour,
       selectedTime!.minute,
@@ -246,11 +276,13 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
       dateTime: dateTime,
       description: descriptionEditingController.text,
     );
-    FirebaseServiec.createEvent(event).then((_) {
-      Navigator.of(context).pop();
-      UiUtils.showSuccessMessage('Event Create SucceddFully');
-    }).catchError((_){
-   UiUtils.showErrorMessage('Faild to Create Event');
-    });
+    FirebaseServiec.createEvent(event)
+        .then((_) {
+          Navigator.of(context).pop();
+          UiUtils.showSuccessMessage('Event Create SucceddFully');
+        })
+        .catchError((_) {
+          UiUtils.showErrorMessage('Faild to Create Event');
+        });
   }
 }

@@ -1,6 +1,7 @@
 import 'package:event_app/app_them.dart';
 import 'package:event_app/models/cotegery_models.dart';
 import 'package:event_app/providers/evenrs_providers.dart';
+import 'package:event_app/providers/setiings_providers.dart';
 import 'package:event_app/providers/user_provider.dart';
 import 'package:event_app/tabs/home/tab_itam.dart';
 import 'package:flutter/material.dart';
@@ -21,10 +22,13 @@ class _HomeHeaderState extends State<HomeHeader> {
   @override
   Widget build(BuildContext context) {
      EvenrsProviders evenrsProviders =  Provider.of<EvenrsProviders>(context);
+       SetiingsProviders settingsProviders = Provider.of<SetiingsProviders>(context);
     TextTheme textTheme = Theme.of(context).textTheme;
     return Container(
       decoration: BoxDecoration(
-        color: AppThem.primaryColor,
+        color: settingsProviders.isDarkMode
+            ? AppThem.backgroundDark
+            : AppThem.primaryColor,
         borderRadius: BorderRadius.only(
           bottomLeft: Radius.circular(24),
           bottomRight: Radius.circular(24),
@@ -61,8 +65,9 @@ class _HomeHeaderState extends State<HomeHeader> {
                     icon: Icons.ac_unit,
                     isSelected: currentIndex == 0,
                     label: 'All',
-                    isSelectedForrgrounColor: AppThem.primaryColor,
-                    selectedBackGroundColor: AppThem.wihte,
+                    isSelectedForrgrounColor: settingsProviders.isDarkMode ? AppThem.wihte : AppThem.primaryColor,
+                    selectedBackGroundColor: settingsProviders.isDarkMode ?
+                          AppThem.primaryColor : AppThem.wihte,
                     unSelectedForrgrounColor: AppThem.wihte,
                   ),
 
@@ -73,8 +78,9 @@ class _HomeHeaderState extends State<HomeHeader> {
                           currentIndex ==
                           CotegeryModels.Cotegerys.indexOf(Cotegery) + 1,
                       label: Cotegery.name,
-                      isSelectedForrgrounColor: AppThem.primaryColor,
-                      selectedBackGroundColor: AppThem.wihte,
+                      isSelectedForrgrounColor: settingsProviders.isDarkMode ? AppThem.wihte : AppThem.primaryColor,
+                      selectedBackGroundColor: settingsProviders.isDarkMode ?
+                          AppThem.primaryColor : AppThem.wihte,
                       unSelectedForrgrounColor: AppThem.wihte,
                     ),
                   ),
