@@ -3,6 +3,7 @@ import 'dart:ffi';
 import 'package:event_app/app_them.dart';
 import 'package:event_app/auth/login.dart';
 import 'package:event_app/firebase-serviec.dart';
+import 'package:event_app/l10n/app_localizations.dart';
 import 'package:event_app/providers/setiings_providers.dart';
 import 'package:event_app/providers/user_provider.dart';
 import 'package:event_app/tabs/profile/profile_header.dart';
@@ -12,14 +13,16 @@ import 'package:provider/provider.dart';
 
 class ProfileTab extends StatelessWidget {
   List<Language> languages = [
-    Language(code: 'En', languageName: 'Englash'),
-    Language(code: 'Ar', languageName: 'العربية'),
+    Language(code: 'en', languageName: 'Englash'),
+    Language(code: 'ar', languageName: 'العربية'),
   ];
 
   @override
   Widget build(BuildContext context) {
     TextTheme textTheme = Theme.of(context).textTheme;
-      SetiingsProviders settingsProviders = Provider.of<SetiingsProviders>(context);
+    SetiingsProviders settingsProviders = Provider.of<SetiingsProviders>(
+      context,
+    );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -38,9 +41,10 @@ class ProfileTab extends StatelessWidget {
                     Text(
                       'Language',
                       style: textTheme.titleLarge!.copyWith(
-                        color: settingsProviders.isDarkMode
-                            ? AppThem.wihte
-                            : AppThem.black,
+                        color:
+                            settingsProviders.isDarkMode
+                                ? AppThem.wihte
+                                : AppThem.black,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
@@ -52,7 +56,7 @@ class ProfileTab extends StatelessWidget {
                         border: Border.all(color: AppThem.primaryColor),
                       ),
                       child: DropdownButton(
-                        value: 'En',
+                        value: settingsProviders.languageCade,
                         items:
                             languages
                                 .map(
@@ -67,7 +71,10 @@ class ProfileTab extends StatelessWidget {
                                   ),
                                 )
                                 .toList(),
-                        onChanged: (value) {},
+                        onChanged: (languageCade) {
+                          if (languageCade == null) return;
+                          settingsProviders.languageCadeChange(languageCade);
+                        },
                         borderRadius: BorderRadius.circular(16),
                         underline: SizedBox(),
                         iconEnabledColor: AppThem.primaryColor,
@@ -83,9 +90,10 @@ class ProfileTab extends StatelessWidget {
                     Text(
                       'Them',
                       style: textTheme.titleLarge!.copyWith(
-                        color: settingsProviders.isDarkMode
-                            ? AppThem.wihte
-                            : AppThem.black,
+                        color:
+                            settingsProviders.isDarkMode
+                                ? AppThem.wihte
+                                : AppThem.black,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
@@ -93,7 +101,9 @@ class ProfileTab extends StatelessWidget {
                     Switch(
                       value: settingsProviders.isDarkMode,
                       onChanged: (isDark) {
-                        settingsProviders.changetheme(isDark ? ThemeMode.dark : ThemeMode.light);
+                        settingsProviders.changetheme(
+                          isDark ? ThemeMode.dark : ThemeMode.light,
+                        );
                       },
                       activeTrackColor: AppThem.primaryColor,
                     ),
@@ -108,7 +118,7 @@ class ProfileTab extends StatelessWidget {
                           .then(
                             (_) => Provider.of<UserProvider>(
                               context,
-                              listen: false
+                              listen: false,
                             ).updateUserCurrent(null),
                           );
                     });
@@ -125,7 +135,7 @@ class ProfileTab extends StatelessWidget {
                         Icon(Icons.logout, size: 24, color: AppThem.wihte),
                         SizedBox(width: 8),
                         Text(
-                          'Logout',
+                          AppLocalizations.of(context)!.logout,
                           style: textTheme.titleLarge!.copyWith(
                             color: AppThem.wihte,
                           ),

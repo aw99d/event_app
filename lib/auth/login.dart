@@ -1,6 +1,8 @@
 import 'package:event_app/auth/rigester.dart';
 import 'package:event_app/firebase-serviec.dart';
 import 'package:event_app/home_screen.dart';
+import 'package:event_app/l10n/app_localizations.dart';
+import 'package:event_app/providers/setiings_providers.dart';
 import 'package:event_app/providers/user_provider.dart';
 import 'package:event_app/ui_utils.dart';
 import 'package:event_app/widgets/defualt_elevated_button.dart';
@@ -24,6 +26,10 @@ class _LoginScreenState extends State<LoginScreen> {
 
   @override
   Widget build(BuildContext context) {
+    SetiingsProviders setiingsProviders = Provider.of<SetiingsProviders>(
+      context,
+    );
+
     return Scaffold(
       resizeToAvoidBottomInset: false,
       body: Padding(
@@ -64,7 +70,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 isPassword: true,
               ),
               SizedBox(height: 24),
-              DefualtElevatedButton(label: 'Login', onPressed: login),
+              DefualtElevatedButton(label: AppLocalizations.of(context)!.login, onPressed: login),
 
               SizedBox(height: 20),
               Row(
@@ -79,7 +85,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         () => Navigator.of(
                           context,
                         ).pushReplacementNamed(RigisterScreen.routeName),
-                    child: Text(' Create Account'),
+                    child: Text(AppLocalizations.of(context)!.createAccount),
                   ),
                 ],
               ),
@@ -93,18 +99,23 @@ class _LoginScreenState extends State<LoginScreen> {
   void login() {
     if (formKey.currentState!.validate()) {
       FirebaseServiec.login(
-        email: emailController.text,
-        password: passwordController.text,
-      ).then((user) {
-         Provider.of<UserProvider>(context , listen: false).updateUserCurrent(user);
-        Navigator.of(context).pushReplacementNamed(HomeScreen.routeName);
-      }).catchError((error){
-        String? errorMessage;
-        if(error is FirebaseException){
-        errorMessage =  error.message;
-        }
-        UiUtils.showErrorMessage(errorMessage);
-      });
+            email: emailController.text,
+            password: passwordController.text,
+          )
+          .then((user) {
+            Provider.of<UserProvider>(
+              context,
+              listen: false,
+            ).updateUserCurrent(user);
+            Navigator.of(context).pushReplacementNamed(HomeScreen.routeName);
+          })
+          .catchError((error) {
+            String? errorMessage;
+            if (error is FirebaseException) {
+              errorMessage = error.message;
+            }
+            UiUtils.showErrorMessage(errorMessage);
+          });
     }
   }
 }

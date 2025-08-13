@@ -10,6 +10,7 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'l10n/app_localizations.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -27,10 +28,11 @@ Future<void> main() async {
 }
 
 class EventApp extends StatelessWidget {
- 
   @override
   Widget build(BuildContext context) {
-     SetiingsProviders settingsProviders = Provider.of<SetiingsProviders>(context);
+    SetiingsProviders settingsProviders = Provider.of<SetiingsProviders>(
+      context,
+    );
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       routes: {
@@ -43,6 +45,9 @@ class EventApp extends StatelessWidget {
       theme: AppThem.lightTheme,
       darkTheme: AppThem.darkTheme,
       themeMode: settingsProviders.themeMode,
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
+      locale: Locale(settingsProviders.languageCade),
     );
   }
 }
