@@ -98,4 +98,19 @@ CollectionReference<UserModel> userCollection = getUserCollection();
 }
 
 
+static Future<void> updateEvent(EventModel event) async {
+
+  CollectionReference<EventModel> eventCollection = getEventCollection();
+  DocumentReference<EventModel> doc = eventCollection.doc(event.id);
+  return doc.set(event); 
+}
+
+static Future<void> deleteEvent(String eventId) async {
+  CollectionReference<EventModel> eventCollection = getEventCollection();
+  DocumentReference<EventModel> doc = eventCollection.doc(eventId);
+  return doc.delete();
+}
+
+
+
 }

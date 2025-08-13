@@ -33,6 +33,23 @@ void filterFavouriteEvents(List<String> favIds) {
   favouriteEvents = allEvents.where((event) => favIds.contains(event.id)).toList();
   notifyListeners();
 } 
+Future<void> updateEvent(EventModel event) async {
+  await FirebaseServiec.updateEvent(event);
+  allEvents = allEvents.map((e) => e.id == event.id ? event : e).toList();
+  desplayEvents = desplayEvents.map((e) => e.id == event.id ? event : e).toList();
+  notifyListeners();
+}
+
+
+Future<void> deleteEvent(String eventId) async {
+  await FirebaseServiec.deleteEvent(eventId);
+  allEvents.removeWhere((e) => e.id == eventId);
+  desplayEvents.removeWhere((e) => e.id == eventId);
+  favouriteEvents.removeWhere((e) => e.id == eventId);
+
+  notifyListeners();
+}
+
 
 
 } 
